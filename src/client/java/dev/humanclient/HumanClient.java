@@ -5,6 +5,7 @@ import java.nio.file.Path;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import dev.humanclient.core.ClientConfig;
+import dev.humanclient.gui.HudOverlay;
 import dev.humanclient.gui.ModuleScreen;
 import dev.humanclient.module.CombatModule;
 import dev.humanclient.module.ModuleManager;
@@ -54,6 +55,7 @@ public final class HumanClient implements ClientModInitializer {
 
 		combat = new CombatModule(config.combat());
 		modules = new ModuleManager(combat);
+		new HudOverlay(modules).register();
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (openMenu.consumeClick()) {
