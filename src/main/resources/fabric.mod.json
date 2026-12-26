@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "humanclient",
+  "version": "${version}",
+  "name": "Human Client",
+  "description": "An original Meteor-inspired Fabric module framework with modern PvP combat, movement, utility, game sense, and a polished HUD for Minecraft 26.3.",
+  "authors": [
+    "Human Client contributors"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.humanclient.HumanClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

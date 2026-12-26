@@ -1,0 +1,6 @@
+{
+  "key.category.humanclient.main": "Human Client",
+  "key.humanclient.open_menu": "Open Human Client ([)",
+  "key.humanclient.toggle_combat": "Toggle Auto Combat (P)",
+  "key.humanclient.manual_override": "Manual Override (M)"
+}
