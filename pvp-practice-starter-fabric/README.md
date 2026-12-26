@@ -36,7 +36,7 @@ The built jar is `build/libs/pvp_starter_fabric-0.1.0.jar`. Install it together 
 
 ## Verification status
 
-The Fabric source project, metadata, wrapper, and documentation are included. It has **not been compiled or launched in this sandbox** because no Java runtime is installed and the required toolchain cannot be downloaded here. Run `./gradlew clean build` on a Java 25 machine before distributing the jar. No successful in-game test is claimed.
+The Fabric source project, metadata, wrapper, and documentation are included. The sandbox has no Java runtime, so local compilation is unavailable. The project is configured to compile with Java 25 in GitHub Actions; an in-game launch and manual GUI interaction test have not been performed. Run `./gradlew clean build` on a Java 25 machine for an additional local build check.
 
 ## Research and attribution
 

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -36,3 +36,15 @@ jobs:
             pvp-practice-starter-fabric/build/libs/pvp_starter_fabric-0.1.0.jar
             pvp-practice-starter-fabric/build/libs/pvp_starter_fabric-0.1.0-sources.jar
           if-no-files-found: error
+
+      - name: Create GitHub release
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create pvp-starter-fabric-0.1.0 \
+            pvp-practice-starter-fabric/build/libs/pvp_starter_fabric-0.1.0.jar \
+            pvp-practice-starter-fabric/build/libs/pvp_starter_fabric-0.1.0-sources.jar \
+            --title "PvP Practice Starter (Fabric) 0.1.0" \
+            --notes-file pvp-practice-starter-fabric/RELEASE_NOTES.md \
+            --target "${{ github.sha }}"
