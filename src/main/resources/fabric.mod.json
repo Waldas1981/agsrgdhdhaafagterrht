@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "humanclient",
+  "version": "${version}",
+  "name": "Human Client",
+  "description": "An original Meteor-inspired Fabric module framework with a configurable, human-like combat assistant for Minecraft 26.3.",
+  "authors": [
+    "Human Client contributors"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.humanclient.HumanClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

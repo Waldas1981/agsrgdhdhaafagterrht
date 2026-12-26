@@ -1,0 +1,29 @@
+# Gradle and Java
+.gradle/
+build/
+out/
+classes/
+*.class
+*.log
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.vscode/
+.classpath
+.project
+
+# Local Minecraft runs and configuration
+run/
+config/humanclient.properties
+
+# OS files
+.DS_Store
+Thumbs.db
