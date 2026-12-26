@@ -23,6 +23,7 @@ class CombatSettingsTest {
 		assertEquals(4, settings.reactionTicks());
 		assertEquals(3.0, settings.range());
 		assertTrue(settings.requireLineOfSight());
+		assertTrue(settings.approach());
 	}
 
 	@Test
@@ -42,6 +43,7 @@ class CombatSettingsTest {
 		config.combat().setRange(2.5);
 		config.combat().setMinCharge(0.75);
 		config.combat().setRandomizeAim(false);
+		config.combat().setApproach(false);
 		config.save();
 
 		ClientConfig loaded = ClientConfig.load(file);
@@ -51,6 +53,7 @@ class CombatSettingsTest {
 		assertEquals(2.5, loaded.combat().range());
 		assertEquals(0.75, loaded.combat().minCharge());
 		assertFalse(loaded.combat().randomizeAim());
+		assertFalse(loaded.combat().approach());
 	}
 
 	@Test

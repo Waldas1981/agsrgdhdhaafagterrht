@@ -13,6 +13,7 @@ public final class CombatSettings {
 	public static final String AIM_SMOOTHING = "combat.aim_smoothing";
 	public static final String REQUIRE_LINE_OF_SIGHT = "combat.require_line_of_sight";
 	public static final String RANDOMIZE_AIM = "combat.randomize_aim";
+	public static final String APPROACH = "combat.approach";
 
 	private boolean enabled;
 	private int reactionTicks = 4;
@@ -23,6 +24,7 @@ public final class CombatSettings {
 	private double aimSmoothing = 0.35;
 	private boolean requireLineOfSight = true;
 	private boolean randomizeAim = true;
+	private boolean approach = true;
 
 	public boolean enabled() {
 		return enabled;
@@ -96,6 +98,14 @@ public final class CombatSettings {
 		randomizeAim = value;
 	}
 
+	public boolean approach() {
+		return approach;
+	}
+
+	public void setApproach(boolean value) {
+		approach = value;
+	}
+
 	/** Loads values defensively; malformed or out-of-range values fall back safely. */
 	public void load(Properties properties) {
 		if (properties == null) {
@@ -110,6 +120,7 @@ public final class CombatSettings {
 		setAimSmoothing(clampedDouble(properties, AIM_SMOOTHING, aimSmoothing, 0.05, 1.0));
 		setRequireLineOfSight(booleanValue(properties, REQUIRE_LINE_OF_SIGHT, requireLineOfSight));
 		setRandomizeAim(booleanValue(properties, RANDOMIZE_AIM, randomizeAim));
+		setApproach(booleanValue(properties, APPROACH, approach));
 	}
 
 	public Properties toProperties() {
@@ -123,6 +134,7 @@ public final class CombatSettings {
 		properties.setProperty(AIM_SMOOTHING, Double.toString(aimSmoothing));
 		properties.setProperty(REQUIRE_LINE_OF_SIGHT, Boolean.toString(requireLineOfSight));
 		properties.setProperty(RANDOMIZE_AIM, Boolean.toString(randomizeAim));
+		properties.setProperty(APPROACH, Boolean.toString(approach));
 		return properties;
 	}
 

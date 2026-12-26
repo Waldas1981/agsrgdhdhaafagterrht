@@ -66,6 +66,13 @@ public final class ModuleScreen extends Screen {
 		}).bounds(x, y, 220, 20).build());
 		y += 24;
 
+		addRenderableWidget(Button.builder(approachLabel(settings), button -> {
+			settings.setApproach(!settings.approach());
+			button.setMessage(approachLabel(settings));
+			saveConfig();
+		}).bounds(x, y, 220, 20).build());
+		y += 24;
+
 		addRenderableWidget(Button.builder(Component.literal("Save & Close"), button -> {
 			saveConfig();
 			onClose();
@@ -97,6 +104,10 @@ public final class ModuleScreen extends Screen {
 
 	private static Component smoothingLabel(CombatSettings settings) {
 		return Component.literal(String.format(Locale.ROOT, "Aim smoothing: %d%%", Math.round(settings.aimSmoothing() * 100.0)));
+	}
+
+	private static Component approachLabel(CombatSettings settings) {
+		return Component.literal("Auto-approach: " + (settings.approach() ? "ON" : "OFF"));
 	}
 
 	private void saveConfig() {

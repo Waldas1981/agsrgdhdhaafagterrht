@@ -14,6 +14,8 @@ import net.minecraft.world.phys.Vec3;
  * It does not alter damage, reach, packets, or server-side validation.
  */
 public final class CombatModule extends Module {
+	private static final double TARGET_RANGE = 6.0;
+
 	private final CombatSettings settings;
 	private final Random random = new Random();
 	private Player target;
@@ -21,6 +23,8 @@ public final class CombatModule extends Module {
 	private int cooldownTicks;
 	private double jitterYaw;
 	private double jitterPitch;
+	private boolean movementOverridden;
+	private boolean previousForwardState;
 
 	public CombatModule(CombatSettings settings) {
 		super("combat", "Auto Combat", settings.enabled());
@@ -37,6 +41,7 @@ public final class CombatModule extends Module {
 	protected void onDisable() {
 		settings.setEnabled(false);
 		reset();
+		stopMovement(Minecraft.getInstance());
 	}
 
 	@Override
@@ -45,6 +50,7 @@ public final class CombatModule extends Module {
 		if (player == null || client.level == null || client.gameMode == null
 				|| client.gui.screen() != null || !player.isAlive() || player.isSpectator()) {
 			reset();
+			stopMovement(client);
 			return;
 		}
 
@@ -56,6 +62,7 @@ public final class CombatModule extends Module {
 		if (nextTarget == null) {
 			target = null;
 			reactionTicks = 0;
+			stopMovement(client);
 			return;
 		}
 
@@ -63,10 +70,12 @@ public final class CombatModule extends Module {
 			target = nextTarget;
 			reactionTicks = randomReaction();
 			rollAimJitter();
+			updateMovement(client, player, target);
 			aimAt(player, target);
 			return;
 		}
 
+		updateMovement(client, player, target);
 		if (reactionTicks > 0) {
 			reactionTicks--;
 			aimAt(player, target);
@@ -93,7 +102,7 @@ public final class CombatModule extends Module {
 				continue;
 			}
 			double distanceSquared = player.distanceToSqr(candidate);
-			if (!CombatMath.withinRange(distanceSquared, settings.range())) {
+			if (!CombatMath.withinRange(distanceSquared, TARGET_RANGE)) {
 				continue;
 			}
 			if (settings.requireLineOfSight() && !player.hasLineOfSight(candidate)) {
@@ -157,6 +166,32 @@ public final class CombatModule extends Module {
 
 	private int randomCooldown() {
 		return settings.attackCooldownTicks() + random.nextInt(3);
+	}
+
+	private void updateMovement(Minecraft client, LocalPlayer player, Player target) {
+		boolean shouldApproach = settings.approach()
+				&& !CombatMath.withinRange(player.distanceToSqr(target), settings.range());
+		setForward(client, shouldApproach);
+	}
+
+	private void setForward(Minecraft client, boolean down) {
+		if (client == null || client.options == null) {
+			return;
+		}
+		if (down) {
+			if (!movementOverridden) {
+				previousForwardState = client.options.keyUp.isDown();
+				client.options.keyUp.setDown(true);
+				movementOverridden = true;
+			}
+		} else if (movementOverridden) {
+			client.options.keyUp.setDown(previousForwardState);
+			movementOverridden = false;
+		}
+	}
+
+	private void stopMovement(Minecraft client) {
+		setForward(client, false);
 	}
 
 	private void reset() {
