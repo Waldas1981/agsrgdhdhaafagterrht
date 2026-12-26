@@ -2,7 +2,7 @@
 
 Target: Minecraft Java Edition **26.3**, Fabric Loader **0.20.1**, Fabric API **0.170.0+26.3**, JDK **25**, official Mojang/unobfuscated names.
 
-Latest verified workflow: https://github.com/Waldas1981/agsrgdhdhaafagterrht/actions/runs/51953814779
+Verified workflow: https://github.com/Waldas1981/agsrgdhdhaafagterrht/actions/runs/51954055466
 
 | Stage | Status | Evidence / remaining work |
 | --- | --- | --- |

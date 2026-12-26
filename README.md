@@ -26,7 +26,7 @@ An original Meteor-inspired, client-side Fabric mod for **Minecraft Java 26.3**.
 
 The mod JAR is written to `build/libs/`. Unit tests run as part of `build`.
 
-A verified CI build is available at https://github.com/Waldas1981/agsrgdhdhaafagterrht/actions/runs/51953814779 . Its `humanclient-artifacts` artifact contains the JARs from `build/libs/`.
+A verified CI build is available at https://github.com/Waldas1981/agsrgdhdhaafagterrht/actions/runs/51954055466 . Its `humanclient-artifacts` artifact contains the JARs from `build/libs/`.
 
 ## Install and launch
 
