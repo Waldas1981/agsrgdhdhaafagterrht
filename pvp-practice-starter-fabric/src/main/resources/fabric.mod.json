@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "pvp_starter_fabric",
+  "version": "${version}",
+  "name": "PvP Practice Starter (Fabric)",
+  "description": "A safe, client-only PvP practice GUI starter for Minecraft 26.3.",
+  "license": "CC0-1.0",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.example.pvpstarter.PvpStarterMod"
+    ],
+    "client": [
+      "com.example.pvpstarter.PvpStarterClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
