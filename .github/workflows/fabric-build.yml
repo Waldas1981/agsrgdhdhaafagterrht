@@ -1,6 +1,9 @@
 name: Fabric 26.3 build
 
 on:
+  push:
+    branches:
+      - arena/aa8fbda1-agsrgdhdhaafagterrht
   workflow_dispatch:
 
 permissions:
