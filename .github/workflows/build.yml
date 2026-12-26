@@ -75,3 +75,35 @@ jobs:
         with:
           name: humanclient-client-game-test
           path: build/run/clientGameTest/screenshots/
+
+  release:
+    needs: [build, client_game_test]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/arena/341ad19f-agsrgdhdhaafagterrht'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Download verified mod artifacts
+        uses: actions/download-artifact@v7
+        with:
+          name: humanclient-artifacts
+          path: release-artifacts
+      - name: Publish direct mod download
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          jar="$(find release-artifacts -maxdepth 1 -type f -name 'humanclient-*.jar' ! -name '*-sources.jar' -print -quit)"
+          if [ -z "$jar" ]; then
+            echo "No distributable mod JAR was found" >&2
+            exit 1
+          fi
+          if ! gh release view humanclient-1.0.0 >/dev/null 2>&1; then
+            gh release create humanclient-1.0.0 \
+              --target "${{ github.sha }}" \
+              --title "Human Client 1.0.0" \
+              --notes "Verified Minecraft 26.3 / Fabric client build. See the workflow run for test evidence."
+          fi
+          gh release upload humanclient-1.0.0 "$jar" --clobber
