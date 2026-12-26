@@ -3,23 +3,23 @@ package dev.humanclient.module;
 import dev.humanclient.core.CombatSettings;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.InteractionHand;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;
 
 /**
- * Uses a totem already held in the off-hand at a configurable health threshold.
- * It deliberately does not teleport inventory items or fabricate inventory packets.
+ * Warns at low health whether a totem is ready in the off-hand.
+ * Vanilla, not this module, activates an off-hand totem on fatal damage.
  */
 public final class AutoTotemModule extends Module {
 	private final CombatSettings settings;
-	private int useCooldown;
+	private int warningCooldown;
 
 	public AutoTotemModule(CombatSettings settings, boolean enabled) {
 		super(
 				"auto_totem",
 				"Totem Guard",
 				"Utility",
-				"Uses an off-hand totem at low health; keep the totem in the off-hand",
+				"Warns at low health; keep a totem in the off-hand for vanilla activation",
 				enabled
 		);
 		this.settings = settings;
@@ -27,25 +27,27 @@ public final class AutoTotemModule extends Module {
 
 	@Override
 	protected void onDisable() {
-		useCooldown = 0;
+		warningCooldown = 0;
 	}
 
 	@Override
 	public void tick(Minecraft client) {
 		LocalPlayer player = client.player;
-		if (player == null || client.level == null || client.gameMode == null
-				|| client.gui.screen() != null || !player.isAlive() || player.isSpectator()) {
+		if (player == null || client.level == null || client.gui.screen() != null
+				|| !player.isAlive() || player.isSpectator()) {
 			return;
 		}
-		if (useCooldown > 0) {
-			useCooldown--;
+		if (warningCooldown > 0) {
+			warningCooldown--;
 		}
-		if (useCooldown > 0 || player.isUsingItem()
-				|| player.getHealth() > settings.totemHealth()
-				|| !player.getOffhandItem().is(Items.TOTEM_OF_UNDYING)) {
+		if (warningCooldown > 0 || player.getHealth() > settings.totemHealth()) {
 			return;
 		}
-		client.gameMode.useItem(player, InteractionHand.OFF_HAND);
-		useCooldown = 20;
+
+		boolean ready = player.getOffhandItem().is(Items.TOTEM_OF_UNDYING);
+		player.sendSystemMessage(Component.literal("Human Client: Totem "
+				+ (ready ? "ready in off-hand; vanilla will activate it on fatal damage"
+				: "needed in off-hand")));
+		warningCooldown = 100;
 	}
 }
