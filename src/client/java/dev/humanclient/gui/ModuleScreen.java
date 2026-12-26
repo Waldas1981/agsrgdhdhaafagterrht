@@ -79,24 +79,24 @@ public final class ModuleScreen extends Screen {
 		}
 	}
 
-	private String moduleLabel(Module module) {
-		return module.name() + ": " + (module.isEnabled() ? "ON" : "OFF");
+	private Component moduleLabel(Module module) {
+		return Component.literal(module.name() + ": " + (module.isEnabled() ? "ON" : "OFF"));
 	}
 
-	private static String reactionLabel(CombatSettings settings) {
-		return String.format(Locale.ROOT, "Reaction: %d ticks", settings.reactionTicks());
+	private static Component reactionLabel(CombatSettings settings) {
+		return Component.literal(String.format(Locale.ROOT, "Reaction: %d ticks", settings.reactionTicks()));
 	}
 
-	private static String rangeLabel(CombatSettings settings) {
-		return String.format(Locale.ROOT, "Range: %.1f blocks", settings.range());
+	private static Component rangeLabel(CombatSettings settings) {
+		return Component.literal(String.format(Locale.ROOT, "Range: %.1f blocks", settings.range()));
 	}
 
-	private static String chargeLabel(CombatSettings settings) {
-		return String.format(Locale.ROOT, "Minimum charge: %d%%", Math.round(settings.minCharge() * 100.0));
+	private static Component chargeLabel(CombatSettings settings) {
+		return Component.literal(String.format(Locale.ROOT, "Minimum charge: %d%%", Math.round(settings.minCharge() * 100.0)));
 	}
 
-	private static String smoothingLabel(CombatSettings settings) {
-		return String.format(Locale.ROOT, "Aim smoothing: %d%%", Math.round(settings.aimSmoothing() * 100.0));
+	private static Component smoothingLabel(CombatSettings settings) {
+		return Component.literal(String.format(Locale.ROOT, "Aim smoothing: %d%%", Math.round(settings.aimSmoothing() * 100.0)));
 	}
 
 	private void saveConfig() {
