@@ -59,6 +59,8 @@ public final class HumanClient implements ClientModInitializer {
 			CATEGORY
 	));
 
+	private static HumanClient instance;
+
 	private ClientConfig config;
 	private ModuleManager modules;
 	private CombatModule combat;
@@ -138,7 +140,24 @@ public final class HumanClient implements ClientModInitializer {
 			}
 			saveConfig();
 		}, "humanclient-config-save"));
+		instance = this;
 		LOGGER.info("Human Client initialized for Minecraft 26.3 with {} modules", modules.modules().size());
+	}
+
+	/** Exposed for the client game-test harness and module integrations. */
+	public static ModuleManager getModules() {
+		if (instance == null) {
+			throw new IllegalStateException("Human Client is not initialized");
+		}
+		return instance.modules;
+	}
+
+	/** Exposed for the client game-test harness and module integrations. */
+	public static ClientConfig getConfig() {
+		if (instance == null) {
+			throw new IllegalStateException("Human Client is not initialized");
+		}
+		return instance.config;
 	}
 
 	private void registerScreenKeys() {
