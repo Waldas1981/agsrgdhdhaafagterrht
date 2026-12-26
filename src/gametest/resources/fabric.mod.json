@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "humanclient-test-humanclient",
+  "version": "1.0.0",
+  "name": "Human Client Game Tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "dev.humanclient.gametest.HumanClientGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
